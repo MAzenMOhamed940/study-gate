@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1500" height="1000" viewBox="0 0 1500 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Soft blue background" clip-path="url(#clip0_0_23)">
+<g id="Upper blue sweep">
+<path id="Vector" d="M0 0H345C338.333 73.3333 280 123.333 170 150L0 182V0Z" fill="#E1EDFE"/>
+</g>
+<g id="Right blue sweep" clip-path="url(#clip1_0_23)">
+<path id="Vector_2" d="M1345 0H1500V430C1420 473.333 1330 460 1230 390C1163.33 343.333 1148.33 268.333 1185 165L1345 0Z" fill="#DFEAFF"/>
+</g>
+<g id="Lower blue sweep" clip-path="url(#clip2_0_23)">
+<path id="Vector_3" d="M0 735C60 565 173.333 493.333 340 520L440 1000H0V735ZM1260 1000C1300 900 1380 834.333 1500 803V1000H1260Z" fill="#E1ECFF"/>
+</g>
+<circle id="Background dot" cx="44" cy="226" r="19" fill="#DFE9FD"/>
+<circle id="Background dot_2" cx="1449" cy="767" r="11" fill="#DFE9FD"/>
+</g>
+<defs>
+<clipPath id="clip0_0_23">
+<rect width="1500" height="1000" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_23">
+<rect width="1500" height="1000" fill="white"/>
+</clipPath>
+<clipPath id="clip2_0_23">
+<rect width="1500" height="1000" fill="white"/>
+</clipPath>
+</defs>
+</svg>

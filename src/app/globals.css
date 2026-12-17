@@ -1,26 +1,415 @@
 @import "tailwindcss";
 
+/* ================================
+   Study Gate - Design System
+================================ */
+
+
+/* ==============================
+   StudyGate - Light Mode
+============================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Brand Colors */
+  --sg-primary: #2563eb;
+  --sg-primary-dark: #153b78;
+  --sg-primary-light: #3b82f6;
+  --sg-primary-action-start: #153b78;
+  --sg-primary-action-end: #3b82f6;
+  --sg-on-primary: #ffffff;
+
+  /* Backgrounds */
+  --sg-background: #f4f8ff;
+  --sg-surface: #ffffff;
+  --sg-surface-secondary: #f8faff;
+  --sg-soft-blue: #eaf3ff;
+
+  /* Text */
+  --sg-text: #153b78;
+  --sg-text-secondary: #64748b;
+  --sg-text-muted: #94a3b8;
+
+  /* Borders */
+  --sg-border: #d8e4f2;
+
+  /* Status Colors */
+  --sg-success: #16a34a;
+  --sg-error: #dc2626;
+  --sg-warning: #f59e0b;
+  --sg-info: #0284c7;
+
+  /* Extra UI */
+  --sg-input-bg: #ffffff;
+  --sg-input-border: #d8e4f2;
+  --sg-card-shadow: 0 4px 20px rgba(21, 59, 120, 0.06);
+  --sg-overlay: rgba(15, 23, 42, 0.4);
 }
+
+/* ==============================
+   StudyGate - Dark Mode
+============================== */
+
+.dark {
+  color-scheme: dark;
+
+  /* Brand Colors */
+  --sg-primary: #60a5fa;
+  --sg-primary-dark: #93c5fd;
+  --sg-primary-light: #3b82f6;
+  --sg-primary-action-start: #2563eb;
+  --sg-primary-action-end: #1d4ed8;
+  --sg-on-primary: #ffffff;
+
+  /* Backgrounds */
+  --sg-background: #0b1220;
+  --sg-surface: #111c2e;
+  --sg-surface-secondary: #17243a;
+  --sg-soft-blue: #1b3150;
+
+  /* Text */
+  --sg-text: #eaf2ff;
+  --sg-text-secondary: #b0bfd3;
+  --sg-text-muted: #8293aa;
+
+  /* Borders */
+  --sg-border: #293b54;
+
+  /* Status Colors */
+  --sg-success: #4ade80;
+  --sg-error: #f87171;
+  --sg-warning: #fbbf24;
+  --sg-info: #38bdf8;
+
+  /* Extra UI */
+  --sg-input-bg: #17243a;
+  --sg-input-border: #344863;
+  --sg-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  --sg-overlay: rgba(0, 0, 0, 0.65);
+}
+
+/* ==============================
+   Tailwind CSS v4 Theme
+============================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--sg-primary);
+  --color-primary-dark: var(--sg-primary-dark);
+  --color-primary-light: var(--sg-primary-light);
+  --color-primary-action-start: var(--sg-primary-action-start);
+  --color-primary-action-end: var(--sg-primary-action-end);
+  --color-on-primary: var(--sg-on-primary);
+
+  --color-background: var(--sg-background);
+  --color-surface: var(--sg-surface);
+  --color-surface-secondary: var(--sg-surface-secondary);
+  --color-soft-blue: var(--sg-soft-blue);
+
+  --color-success: var(--sg-success);
+  --color-error: var(--sg-error);
+  --color-warning: var(--sg-warning);
+  --color-info: var(--sg-info);
+
+  --color-text-main: var(--sg-text);
+  --color-text-secondary: var(--sg-text-secondary);
+  --color-text-muted: var(--sg-text-muted);
+
+  --color-border: var(--sg-border);
+
+  --color-input-bg: var(--sg-input-bg);
+  --color-input-border: var(--sg-input-border);
+
+  --font-sans: var(--font-poppins);
+  --font-arabic: var(--font-cairo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@custom-variant dark (&:where(.dark, .dark *));
+/* Global */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--sg-background);
+  color: var(--sg-text);
+  font-family: var(--font-poppins), sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--sg-soft-blue);
+  color: var(--sg-primary-dark);
+}
+
+/* ================================
+   Animation System
+================================ */
+
+@keyframes sg-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sg-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes sg-float-reverse {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(1deg);
+  }
+}
+
+@keyframes sg-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sg-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sg-shimmer {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes sg-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 78%;
+  }
+}
+
+@keyframes sg-bounce-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Initial page entrance */
+.sg-hero-enter {
+  animation: sg-fade-up 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.sg-hero-enter-delay-1 {
+  animation-delay: 120ms;
+}
+
+.sg-hero-enter-delay-2 {
+  animation-delay: 240ms;
+}
+
+.sg-hero-enter-delay-3 {
+  animation-delay: 360ms;
+}
+
+/* Scroll reveal */
+.sg-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 750ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 750ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sg-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sg-reveal-delay-1 {
+  transition-delay: 100ms;
+}
+.sg-reveal-delay-2 {
+  transition-delay: 200ms;
+}
+.sg-reveal-delay-3 {
+  transition-delay: 300ms;
+}
+
+/* Hero visual */
+.sg-gate-glow {
+  animation: sg-pulse-glow 5s ease-in-out infinite;
+}
+
+.sg-orbit {
+  animation: sg-orbit 32s linear infinite;
+}
+
+.sg-float {
+  animation: sg-float 5s ease-in-out infinite;
+}
+
+.sg-float-reverse {
+  animation: sg-float-reverse 6s ease-in-out infinite;
+}
+
+.sg-bounce-soft {
+  animation: sg-bounce-soft 3s ease-in-out infinite;
+}
+
+.sg-progress-fill {
+  animation: sg-progress 1.6s 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Interactive cards */
+.sg-card {
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+.sg-card:hover {
+  transform: translateY(-9px);
+  border-color: var(--sg-primary-light);
+  box-shadow: 0 22px 55px color-mix(in srgb, var(--sg-primary) 13%, transparent);
+}
+
+.sg-button {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+
+.sg-button:hover {
+  transform: translateY(-3px);
+}
+
+.sg-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Animated underline */
+.sg-link {
+  position: relative;
+}
+
+.sg-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: var(--sg-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.sg-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Moving shine */
+.sg-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sg-shine::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    color-mix(in srgb, var(--sg-surface) 25%, transparent) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  animation: sg-shimmer 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Arabic Support */
+/* [dir="rtl"] {
+  font-family: var(--font-cairo), sans-serif;
+} */
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .sg-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
